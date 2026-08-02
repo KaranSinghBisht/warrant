@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/*
+ * Default app theme (storefront + any non-console routes). Untouched behavior:
+ * light by default, dark via prefers-color-scheme, exactly as scaffolded.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-bricolage);
+  --font-mono: var(--font-plex-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────
+ * Accord console tokens — a precise, dark payments-security operations
+ * console. Scoped additively: these are new token names (not overrides of
+ * --background/--foreground above), so the storefront is unaffected. The
+ * console shell applies `.console-shell` to opt in and forces dark
+ * color-scheme regardless of OS preference, the way ops dashboards do.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+:root {
+  /* Surfaces — warm night, each elevation a shade lighter. Never neutral grey:
+     every surface carries a little brown so gold sits in the same family. */
+  --warrant-surface-base: #16110c;
+  --warrant-surface-panel: #1d1710;
+  --warrant-surface-raised: #241c13;
+  --warrant-surface-overlay: #2a2015;
+  --warrant-border: #2e2419;
+  --warrant-border-strong: #3f3120;
+
+  /* Text hierarchy — warm cream down through tarnished bronze. */
+  --warrant-text-primary: #f2ead8;
+  --warrant-text-secondary: #c2b298;
+  --warrant-text-tertiary: #8d7c63;
+  --warrant-text-disabled: #61543f;
+
+  /* Gold — the signature. Brand, focus, CTAs, live indicators, and the
+     "credential minted" state: a struck coin. */
+  --warrant-gold: #f4b728;
+  --warrant-gold-bright: #ffcd4d;
+  --warrant-gold-deep: #76570b;
+  --warrant-gold-soft: rgb(244 183 40 / 0.14);
+  --warrant-gold-border: rgb(244 183 40 / 0.34);
+  /* Muted gold for eyebrow labels / bracket-motif tags — legible (~5:1+ on every
+     console surface) without shouting the way full-strength gold text would. */
+  --warrant-gold-label: rgb(244 183 40 / 0.7);
+
+  /* Emerald — cleared / approved / active mandate. Warmed so it belongs
+     next to gold rather than fighting it. */
+  --warrant-emerald: #3fbf7f;
+  --warrant-emerald-soft: rgb(63 191 127 / 0.13);
+  --warrant-emerald-border: rgb(63 191 127 / 0.3);
+
+  /* Amber — escalate, awaiting a human. Deliberately distinct from the
+     brand gold: darker, more copper, so "pending" never reads as "done". */
+  --warrant-amber: #d98324;
+  --warrant-amber-soft: rgb(217 131 36 / 0.15);
+  --warrant-amber-border: rgb(217 131 36 / 0.34);
+
+  /* Red — block, attack, destructive. */
+  --warrant-red: #e5484d;
+  --warrant-red-soft: rgb(229 72 77 / 0.14);
+  --warrant-red-border: rgb(229 72 77 / 0.32);
+
+  /* Bronze — neutral "system activity" (agent steps, arming). Replaces the
+     old blue, which was the one cold colour left in the palette. */
+  --warrant-blue: #b08a5e;
+  --warrant-blue-soft: rgb(176 138 94 / 0.14);
+  --warrant-blue-border: rgb(176 138 94 / 0.32);
+
+  /* Paper — the warm light surfaces the landing alternates onto between the
+     dark veil bookends. Same family as the night surfaces, lit instead of dim. */
+  --warrant-paper: #f1ede2;
+  --warrant-paper-2: #e9e4d5;
+  --warrant-card: #f6f3ea;
+  --warrant-ink: #1b1712;
+  --warrant-ink-soft: #453d31;
+  --warrant-mute: #655e50;
+  --warrant-faint: #746c5c;
+  --warrant-line: #ddd6c3;
+  --warrant-cream: #f2ead8;
+
+  /* Deep status inks — status colours legible as text on paper. */
+  --warrant-cleared: #1b7c51;
+  --warrant-amber-deep: #8a5310;
+  --warrant-red-deep: #a52b2e;
+}
+
+@theme inline {
+  --color-warrant-surface-base: var(--warrant-surface-base);
+  --color-warrant-surface-panel: var(--warrant-surface-panel);
+  --color-warrant-surface-raised: var(--warrant-surface-raised);
+  --color-warrant-surface-overlay: var(--warrant-surface-overlay);
+  --color-warrant-border: var(--warrant-border);
+  --color-warrant-border-strong: var(--warrant-border-strong);
+
+  --color-warrant-text-primary: var(--warrant-text-primary);
+  --color-warrant-text-secondary: var(--warrant-text-secondary);
+  --color-warrant-text-tertiary: var(--warrant-text-tertiary);
+  --color-warrant-text-disabled: var(--warrant-text-disabled);
+
+  --color-warrant-gold: var(--warrant-gold);
+  --color-warrant-gold-bright: var(--warrant-gold-bright);
+  --color-warrant-gold-deep: var(--warrant-gold-deep);
+  --color-warrant-gold-soft: var(--warrant-gold-soft);
+  --color-warrant-gold-border: var(--warrant-gold-border);
+  --color-warrant-gold-label: var(--warrant-gold-label);
+
+  --color-warrant-emerald: var(--warrant-emerald);
+  --color-warrant-emerald-soft: var(--warrant-emerald-soft);
+  --color-warrant-emerald-border: var(--warrant-emerald-border);
+
+  --color-warrant-amber: var(--warrant-amber);
+  --color-warrant-amber-soft: var(--warrant-amber-soft);
+  --color-warrant-amber-border: var(--warrant-amber-border);
+
+  --color-warrant-red: var(--warrant-red);
+  --color-warrant-red-soft: var(--warrant-red-soft);
+  --color-warrant-red-border: var(--warrant-red-border);
+
+  --color-warrant-blue: var(--warrant-blue);
+  --color-warrant-blue-soft: var(--warrant-blue-soft);
+  --color-warrant-blue-border: var(--warrant-blue-border);
+
+  --color-warrant-paper: var(--warrant-paper);
+  --color-warrant-paper-2: var(--warrant-paper-2);
+  --color-warrant-card: var(--warrant-card);
+  --color-warrant-ink: var(--warrant-ink);
+  --color-warrant-ink-soft: var(--warrant-ink-soft);
+  --color-warrant-mute: var(--warrant-mute);
+  --color-warrant-faint: var(--warrant-faint);
+  --color-warrant-line: var(--warrant-line);
+  --color-warrant-cream: var(--warrant-cream);
+
+  --color-warrant-cleared: var(--warrant-cleared);
+  --color-warrant-amber-deep: var(--warrant-amber-deep);
+  --color-warrant-red-deep: var(--warrant-red-deep);
+}
+
+.console-shell {
+  color-scheme: dark;
+  background: var(--warrant-surface-base);
+  color: var(--warrant-text-primary);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+}
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────
+ * The veil — a warm smoke field for dark hero surfaces. Layered gold radials
+ * over warm night, finished with film grain so the gradient never bands and
+ * the whole thing reads as lit air rather than a flat fill.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+.veil {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--warrant-surface-base);
+  background-image:
+    radial-gradient(90% 120% at 78% 12%, rgb(214 168 96 / 0.5) 0%, rgb(150 112 58 / 0.22) 34%, transparent 62%),
+    radial-gradient(70% 90% at 12% 88%, rgb(171 128 66 / 0.34) 0%, transparent 58%),
+    radial-gradient(55% 65% at 42% 48%, rgb(96 72 42 / 0.4) 0%, transparent 70%),
+    linear-gradient(168deg, #1d1610 0%, #16110c 52%, #221a11 100%);
+}
+
+/* Film grain, so the gradients never band on wide screens. */
+.veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+
+.veil > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hairline survey lines drifting across the veil — structure under the smoke. */
+.veil-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.veil-lines::before,
+.veil-lines::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background-image:
+    linear-gradient(107deg, transparent 49.85%, rgb(242 234 216 / 0.14) 49.95%, rgb(242 234 216 / 0.14) 50.05%, transparent 50.15%),
+    linear-gradient(74deg, transparent 49.88%, rgb(242 234 216 / 0.09) 49.98%, rgb(242 234 216 / 0.09) 50.08%, transparent 50.18%);
+}
+.veil-lines::after {
+  inset: -20%;
+  background-image: linear-gradient(96deg, transparent 49.9%, rgb(242 234 216 / 0.07) 50%, transparent 50.1%);
+}
+
+/* Corner tick marks — survey-instrument framing for showcase panels. Two
+   hairline segments per corner, drawn as non-repeating background gradients
+   on an inset overlay so they track the panel's edge at any size. */
+.panel-ticks {
+  position: relative;
+}
+.panel-ticks::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  opacity: 0.7;
+  background:
+    linear-gradient(var(--warrant-gold-border), var(--warrant-gold-border)) left top / 10px 1px,
+    linear-gradient(var(--warrant-gold-border), var(--warrant-gold-border)) left top / 1px 10px,
+    linear-gradient(var(--warrant-gold-border), var(--warrant-gold-border)) right top / 10px 1px,
+    linear-gradient(var(--warrant-gold-border), var(--warrant-gold-border)) right top / 1px 10px,
+    linear-gradient(var(--warrant-gold-border), var(--warrant-gold-border)) left bottom / 10px 1px,
+    linear-gradient(var(--warrant-gold-border), var(--warrant-gold-border)) left bottom / 1px 10px,
+    linear-gradient(var(--warrant-gold-border), var(--warrant-gold-border)) right bottom / 10px 1px,
+    linear-gradient(var(--warrant-gold-border), var(--warrant-gold-border)) right bottom / 1px 10px;
+  background-repeat: no-repeat;
+}
+
+/* Thin, dark scrollbars — scoped to the console so the storefront is untouched. */
+.console-shell ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.console-shell ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.console-shell ::-webkit-scrollbar-thumb {
+  background: var(--warrant-border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--warrant-surface-base);
+}
+.console-shell * {
+  scrollbar-color: var(--warrant-border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+/* Faint colored inner glows for surfaces that need to read as "active" or "alert" without
+   relying on a saturated fill. Corner-anchored radial fade — subtle at normal viewing size. */
+.warrant-glow-emerald {
+  background-image: radial-gradient(140% 100% at 0% 0%, rgb(16 185 129 / 0.07), transparent 60%);
+}
+.warrant-glow-amber {
+  background-image: radial-gradient(140% 100% at 0% 0%, rgb(245 158 11 / 0.08), transparent 60%);
+}
+.warrant-glow-red {
+  background-image: radial-gradient(140% 100% at 0% 0%, rgb(239 68 68 / 0.1), transparent 60%);
+}
+/* Brand glow — the primary-interaction surfaces (Attack Replay launcher), not a verdict. */
+.warrant-glow-gold {
+  background-image: radial-gradient(140% 100% at 0% 0%, rgb(244 183 40 / 0.1), transparent 60%);
+}
+
+/* Verdict resolution micro-interactions. Purposeful only; disabled entirely
+   under reduced motion rather than shortened (per craft-and-polish rules). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes warrant-flash-emerald {
+    0% { background-color: var(--warrant-emerald-soft); }
+    100% { background-color: transparent; }
+  }
+  @keyframes warrant-flash-red {
+    0% { background-color: var(--warrant-red-soft); }
+    100% { background-color: transparent; }
+  }
+  @keyframes warrant-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(3px); }
+    60% { transform: translateX(-2px); }
+    80% { transform: translateX(1px); }
+  }
+  @keyframes warrant-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .warrant-animate-settle {
+    animation: warrant-flash-emerald 900ms ease-out;
+  }
+  .warrant-animate-reject {
+    animation: warrant-flash-red 900ms ease-out, warrant-shake 420ms ease-in-out;
+  }
+  .warrant-animate-live-dot {
+    animation: warrant-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes warrant-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .warrant-skeleton {
+    background-image: linear-gradient(
+      90deg,
+      var(--warrant-surface-raised) 25%,
+      var(--warrant-surface-overlay) 37%,
+      var(--warrant-surface-raised) 63%
+    );
+    background-size: 400% 100%;
+    animation: warrant-shimmer 1.6s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .warrant-skeleton {
+    background: var(--warrant-surface-raised);
+  }
+}

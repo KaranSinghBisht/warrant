@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+# Force patched versions of packages Next.js bundles transitively.
+# postcss <8.5.10 and sharp <0.34.6 carry advisories; neither is reachable through this
+# app's routes (no image uploads, no attacker-controlled CSS), but shipping known-vulnerable
+# transitive deps isn't worth defending.
+overrides:
+  postcss: ">=8.5.10"
+  sharp: ">=0.34.6"

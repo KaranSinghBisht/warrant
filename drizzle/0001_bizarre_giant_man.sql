@@ -1,0 +1,1 @@
+ALTER TABLE "decision_requests" ADD COLUMN "spent_before_cents" integer;

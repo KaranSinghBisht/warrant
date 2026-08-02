@@ -1,0 +1,1 @@
+ALTER TABLE "store_quotes" ADD CONSTRAINT "store_quotes_reserved_by_decision_requests_id_fk" FOREIGN KEY ("reserved_by") REFERENCES "public"."decision_requests"("id") ON DELETE no action ON UPDATE no action;

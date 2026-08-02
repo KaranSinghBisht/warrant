@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # The database invariants are the ones worth a real Postgres for: uniqueness on
+    # purchases and non-negative budgets are enforced by the schema, and no unit test can
+    # prove a constraint actually exists.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: warrant
+          POSTGRES_PASSWORD: warrant
+          POSTGRES_DB: warrant
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U warrant"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgres://warrant:warrant@localhost:5432/warrant
+      # CI never talks to Prava or OpenAI; these only satisfy env validation for the build
+      # and for the suites that exercise schema and access control.
+      PRAVA_SECRET_KEY: ci-not-a-real-key
+      OPENAI_API_KEY: ci-not-a-real-key
+      APP_BASE_URL: http://localhost:3000
+      WARRANT_ACCESS_TOKEN: ci00000000000000000000000000000operator
+      WARRANT_AGENT_TOKEN: ci00000000000000000000000000000000agent
+      WARRANT_INTERNAL_TOKEN: ci0000000000000000000000000000internal
+
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+
+      # Version comes from package.json#packageManager. Without one of those two sources
+      # the action fails outright, which is how this workflow was previously broken.
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint, typecheck, unit and access-control suites
+        run: pnpm check
+
+      - name: Apply migrations
+        run: pnpm db:migrate
+
+      - name: Database invariants
+        run: pnpm tsx scripts/test-db-invariants.ts
+
+      # A green unit suite on a project that does not compile is not a green project.
+      - name: Production build
+        run: pnpm build

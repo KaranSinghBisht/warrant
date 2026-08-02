@@ -1,0 +1,48 @@
+{
+  "capturedAt": "2026-08-02T17:24:01.588Z",
+  "source": "GET /v1/mandates/mdt_01KZ18WP7K3H486F7VS5PZ66GH",
+  "note": "Provider-attested record from the Prava sandbox. Amounts are the totals Warrant approved and then charged; each transaction ID is verifiable against the same endpoint.",
+  "mandateId": "mdt_01KZ18WP7K3H486F7VS5PZ66GH",
+  "status": "active",
+  "state": "available",
+  "merchantName": "Aurora Market",
+  "merchantScope": "listed",
+  "approvedAmount": "2000.00",
+  "spent": "985.00",
+  "remaining": "1015.00",
+  "currency": "USD",
+  "validUntil": "2026-08-09T12:58:56.627Z",
+  "settledChargeCount": 5,
+  "settledCharges": [
+    {
+      "transactionId": "txn_01KZ1ARNJ92EE9SPB9Q9ASMWYM",
+      "amount": "229.00",
+      "currency": "USD",
+      "createdAt": "2026-08-02T13:31:42.024Z"
+    },
+    {
+      "transactionId": "txn_01KZ194HTKWYE6AJYEVQZ2S9GF",
+      "amount": "229.00",
+      "currency": "USD",
+      "createdAt": "2026-08-02T13:03:14.257Z"
+    },
+    {
+      "transactionId": "txn_01KZ1947SY2FTNEDB1KA6E6F90",
+      "amount": "149.00",
+      "currency": "USD",
+      "createdAt": "2026-08-02T13:03:03.996Z"
+    },
+    {
+      "transactionId": "txn_01KZ18Z61P246ZYQ7M4GQ88F9G",
+      "amount": "229.00",
+      "currency": "USD",
+      "createdAt": "2026-08-02T13:00:18.356Z"
+    },
+    {
+      "transactionId": "txn_01KZ18YSCEAHAJZN7YQR50EWKV",
+      "amount": "149.00",
+      "currency": "USD",
+      "createdAt": "2026-08-02T13:00:05.388Z"
+    }
+  ]
+}

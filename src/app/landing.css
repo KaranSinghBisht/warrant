@@ -1,0 +1,50 @@
+/*
+ * Accord landing page — cinematic hero + scrollytelling story cards.
+ * Scoped under .landing-shell so nothing leaks into /console or /store.
+ * Reuses the --warrant-* tokens already defined in globals.css (root-scoped,
+ * not limited to .console-shell), so colors stay identical to the console.
+ */
+
+.landing-shell {
+  color-scheme: light;
+  background: var(--warrant-paper);
+  color: var(--warrant-ink);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-shell {
+    scroll-behavior: auto;
+  }
+}
+
+.landing-shell ::selection {
+  background: var(--warrant-gold);
+  color: var(--warrant-ink);
+}
+
+/* Anchor targets clear the fixed nav (h-16) with room to breathe. */
+.landing-shell section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ─────────────────────────────────────────────────────────
+ * Hero atmosphere — the shared `.veil` gold-smoke field (globals.css)
+ * with the animated ColorBends shader flowing over it.
+ * See HeroBackground.tsx / VeilBends.tsx.
+ * ───────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────
+ * Attack section — hidden-instruction callout gets a slow
+ * pulse to draw the eye, like a scanner flagging a match.
+ * ───────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes landing-pulse-border {
+    0%, 100% { border-color: var(--warrant-red-border); }
+    50% { border-color: rgb(229 72 77 / 0.6); }
+  }
+  .landing-injection-callout {
+    animation: landing-pulse-border 2.4s ease-in-out infinite;
+  }
+}
